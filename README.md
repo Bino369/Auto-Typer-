@@ -1,6 +1,6 @@
-# Auto Typer
+# Auto Typer (GUI Panel)
 
-A Python application with both a **Graphical User Interface (GUI)** and **Command Line Interface (CLI)** optimized for macOS and Windows that simulates real keyboard typing into any targeted window (such as TextEdit, Notes, VS Code, Notepad, Slack, etc.) repeated for a specified number of iterations.
+A desktop **Graphical User Interface (GUI)** application optimized for macOS and Windows that simulates real keyboard typing into any targeted window (such as TextEdit, Notes, VS Code, Notepad, Slack, etc.) repeated for a specified number of iterations.
 
 ---
 
@@ -11,22 +11,19 @@ A Python application with both a **Graphical User Interface (GUI)** and **Comman
 Run these commands in your **Terminal**:
 
 ```bash
-# 1. Clone repository & navigate into directory
-git clone https://github.com/Bino369/Auto-Typer-.git
+# 1. Clone interface branch & navigate into directory
+git clone -b interface https://github.com/Bino369/Auto-Typer-.git
 cd Auto-Typer-
 
 # 2. Create & activate virtual environment
 python3 -m venv .venv
 source .venv/bin/activate
 
-# 3. Install required library
+# 3. Install required libraries
 pip install pyautogui pyperclip
 
-# 4. Launch Auto Typer GUI
-python auto_typer.py
-
-# Or run CLI mode:
-python auto_typer.py --cli
+# 4. Open Auto Typer GUI Panel
+python auto_typer_gui.py
 ```
 
 > **Important for macOS Users**:  
@@ -40,30 +37,26 @@ python auto_typer.py --cli
 Run these commands in **Command Prompt (cmd)** or **PowerShell**:
 
 ```cmd
-:: 1. Clone repository & navigate into directory
-git clone https://github.com/Bino369/Auto-Typer-.git
+:: 1. Clone interface branch & navigate into directory
+git clone -b interface https://github.com/Bino369/Auto-Typer-.git
 cd Auto-Typer-
 
 :: 2. Create & activate virtual environment
 python -m venv .venv
 .venv\Scripts\activate
 
-:: 3. Install required library
+:: 3. Install required libraries
 pip install pyautogui pyperclip
 
-:: 4. Launch Auto Typer GUI
-python auto_typer.py
-
-:: Or run CLI mode:
-python auto_typer.py --cli
+:: 4. Open Auto Typer GUI Panel
+python auto_typer_gui.py
 ```
 
 ---
 
 ## ✨ Features
 
-- **Graphical User Interface (GUI)**: Clean desktop UI with text input, count settings, countdown delay timer, progress bar, Start, and Stop controls.
-- **CLI Mode Support**: Option to run in command-line mode using `python auto_typer.py --cli`.
+- **Graphical User Interface (GUI Panel)**: Clean desktop UI with text input, count settings, countdown delay timer, progress bar, Start, and Stop controls.
 - **Custom Text Input**: Enter any string of text to auto-type.
 - **Repetition Count**: Specify how many times the text should be repeated.
 - **Custom Countdown**: Gives you enough time to switch focus to your target application window.
