@@ -15,7 +15,7 @@ def check_mac_accessibility():
 
 
 def main():
-    print("=== Auto Typer (macOS Optimized) ===")
+    print("=== Auto Typer ===")
     check_mac_accessibility()
 
     text = input("Enter the text to type: ")
