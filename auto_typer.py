@@ -30,7 +30,7 @@ def main():
         except ValueError:
             print("Invalid input. Please enter a valid number.")
 
-    print("\nSwitch to your target window (e.g., TextEdit, Notes, VS Code)!")
+    print("\nSwitch to your target window (e.g., TextEdit, Notes, VS Code, Chat app)!")
     for i in range(5, 0, -1):
         print(f"Starting in {i}...", flush=True)
         time.sleep(1)
@@ -53,7 +53,9 @@ def main():
             else:
                 pyautogui.typewrite(text, interval=0.005)
 
+            time.sleep(0.05)
             pyautogui.press("enter")
+            time.sleep(0.05)
             print(f"Typed {i}/{count}", flush=True)
     except pyautogui.FailSafeException:
         print("\nFail-safe triggered (mouse moved to corner)! Typing cancelled.")
