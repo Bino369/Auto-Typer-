@@ -1,9 +1,22 @@
+import sys
 import time
 import pyautogui
 
+# macOS PyAutoGUI speed & event queue optimizations
+pyautogui.PAUSE = 0.01
+
+IS_MAC = sys.platform == "darwin"
+
+
+def check_mac_accessibility():
+    if IS_MAC:
+        print("\n[macOS Notice] If typing does not register, ensure Accessibility permission is enabled:")
+        print("System Settings -> Privacy & Security -> Accessibility -> Enable Terminal / IDE\n")
+
 
 def main():
-    print("=== Auto Typer ===")
+    print("=== Auto Typer (macOS Optimized) ===")
+    check_mac_accessibility()
 
     text = input("Enter the text to type: ")
 
@@ -17,16 +30,29 @@ def main():
         except ValueError:
             print("Invalid input. Please enter a valid number.")
 
-    print("\nSwitch to your target window (e.g., Notepad)!")
+    print("\nSwitch to your target window (e.g., TextEdit, Notes, VS Code)!")
     for i in range(5, 0, -1):
         print(f"Starting in {i}...", flush=True)
         time.sleep(1)
 
     print("\nTyping started...\n", flush=True)
 
+    # Use clipboard paste on macOS if text contains non-ASCII/unicode characters
+    use_clipboard = IS_MAC and any(ord(c) > 127 for c in text)
+    if use_clipboard:
+        try:
+            import pyperclip
+            pyperclip.copy(text)
+        except ImportError:
+            use_clipboard = False
+
     try:
         for i in range(1, count + 1):
-            pyautogui.typewrite(text)
+            if use_clipboard:
+                pyautogui.hotkey("command", "v")
+            else:
+                pyautogui.typewrite(text, interval=0.005)
+
             pyautogui.press("enter")
             print(f"Typed {i}/{count}", flush=True)
     except pyautogui.FailSafeException:
