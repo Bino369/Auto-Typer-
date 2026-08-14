@@ -18,51 +18,61 @@ def main():
     print("=== Auto Typer ===")
     check_mac_accessibility()
 
-    text = input("Enter the text to type: ")
-
     while True:
-        try:
-            count = int(input("Enter how many times to repeat: "))
-            if count <= 0:
-                print("Please enter a positive integer.")
-                continue
+        text = input("\nEnter the text to type (or 'q' to quit): ").strip()
+        if text.lower() == "q":
+            print("Exiting Auto Typer. Goodbye!")
             break
-        except ValueError:
-            print("Invalid input. Please enter a valid number.")
+        if not text:
+            print("Text cannot be empty.")
+            continue
 
-    print("\nSwitch to your target window (e.g., TextEdit, Notes, VS Code, Chat app)!")
-    for i in range(5, 0, -1):
-        print(f"Starting in {i}...", flush=True)
-        time.sleep(1)
+        while True:
+            try:
+                count = int(input("Enter how many times to repeat: "))
+                if count <= 0:
+                    print("Please enter a positive integer.")
+                    continue
+                break
+            except ValueError:
+                print("Invalid input. Please enter a valid number.")
 
-    print("\nTyping started...\n", flush=True)
+        print("\nSwitch to your target window (e.g., TextEdit, Notes, VS Code, Chat app)!")
+        for i in range(5, 0, -1):
+            print(f"Starting in {i}...", flush=True)
+            time.sleep(1)
 
-    # Use clipboard paste on macOS if text contains non-ASCII/unicode characters
-    use_clipboard = IS_MAC and any(ord(c) > 127 for c in text)
-    if use_clipboard:
+        print("\nTyping started...\n", flush=True)
+
+        # Use clipboard paste on macOS if text contains non-ASCII/unicode characters
+        use_clipboard = IS_MAC and any(ord(c) > 127 for c in text)
+        if use_clipboard:
+            try:
+                import pyperclip
+
+                pyperclip.copy(text)
+            except ImportError:
+                use_clipboard = False
+
         try:
-            import pyperclip
-            pyperclip.copy(text)
-        except ImportError:
-            use_clipboard = False
+            for i in range(1, count + 1):
+                if use_clipboard:
+                    pyautogui.hotkey("command", "v")
+                else:
+                    pyautogui.typewrite(text, interval=0.005)
 
-    try:
-        for i in range(1, count + 1):
-            if use_clipboard:
-                pyautogui.hotkey("command", "v")
-            else:
-                pyautogui.typewrite(text, interval=0.005)
+                time.sleep(0.05)
+                pyautogui.press("enter")
+                time.sleep(0.05)
+                print(f"Typed {i}/{count}", flush=True)
+        except pyautogui.FailSafeException:
+            print("\nFail-safe triggered (mouse moved to corner)! Typing cancelled.")
+        except KeyboardInterrupt:
+            print("\nStopped by user.")
+        else:
+            print("\nFinished typing successfully!")
 
-            time.sleep(0.05)
-            pyautogui.press("enter")
-            time.sleep(0.05)
-            print(f"Typed {i}/{count}", flush=True)
-    except pyautogui.FailSafeException:
-        print("\nFail-safe triggered (mouse moved to corner)! Typing cancelled.")
-    except KeyboardInterrupt:
-        print("\nStopped by user.")
-    else:
-        print("\nFinished typing successfully!")
+        print("\n" + "=" * 35)
 
 
 if __name__ == "__main__":
