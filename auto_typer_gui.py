@@ -31,7 +31,7 @@ class AutoTyperGUI:
 
         # Title Header
         title_label = ttk.Label(
-            main_frame, text="⚡ Auto Typer", font=("Helvetica", 18, "bold")
+            main_frame, text="Auto Typer", font=("Helvetica", 18, "bold")
         )
         title_label.pack(pady=(0, 5))
 
@@ -93,14 +93,14 @@ class AutoTyperGUI:
 
         self.start_btn = ttk.Button(
             btn_frame,
-            text="▶ Start Typing",
+            text="Start Typing",
             command=self.start_typing_thread,
         )
         self.start_btn.pack(side=tk.LEFT, expand=True, fill=tk.X, padx=(0, 5))
 
         self.stop_btn = ttk.Button(
             btn_frame,
-            text="⏹ Stop",
+            text="Stop",
             state=tk.DISABLED,
             command=self.stop_typing,
         )
