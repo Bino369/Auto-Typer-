@@ -14,8 +14,8 @@ def check_mac_accessibility():
         print("System Settings -> Privacy & Security -> Accessibility -> Enable Terminal / IDE\n")
 
 
-def main():
-    print("=== Auto Typer ===")
+def run_cli():
+    print("=== Auto Typer (CLI Mode) ===")
     check_mac_accessibility()
 
     while True:
@@ -44,7 +44,6 @@ def main():
 
         print("\nTyping started...\n", flush=True)
 
-        # Use clipboard paste on macOS if text contains non-ASCII/unicode characters
         use_clipboard = IS_MAC and any(ord(c) > 127 for c in text)
         if use_clipboard:
             try:
@@ -73,6 +72,17 @@ def main():
             print("\nFinished typing successfully!")
 
         print("\n" + "=" * 35)
+
+
+def main():
+    if "--cli" in sys.argv:
+        run_cli()
+    else:
+        try:
+            from auto_typer_gui import launch_gui
+            launch_gui()
+        except Exception:
+            run_cli()
 
 
 if __name__ == "__main__":
